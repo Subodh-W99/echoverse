@@ -1,0 +1,36 @@
+:root{--bg:#171d3d;--panel:#222a55;--text:#f3f1ff;--dim:#a9aed6;--hot:#ffb627}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+header,main{width:min(1000px,100% - 32px);margin:0 auto}
+header{display:flex;gap:12px;align-items:center;padding:20px 0;flex-wrap:wrap}
+h1{font-size:2rem;font-weight:800;color:var(--hot);margin-right:auto}
+input[type=search],.add,button{font:inherit;color:inherit;background:var(--panel);border:0;border-radius:99px;padding:10px 16px;cursor:pointer}
+input[type=search]{cursor:text}
+main{flex:1;display:grid;grid-template-columns:1fr 1.3fr;gap:40px;align-items:start;padding-bottom:24px}
+.deck{text-align:center;position:sticky;top:16px}
+#record{width:min(320px,80%);aspect-ratio:1;margin:0 auto 20px;border-radius:50%;background:repeating-radial-gradient(#05060f 0 3px,#14172b 4px 6px);display:grid;place-items:center;animation:spin 6s linear infinite paused}
+#record img{width:52%;aspect-ratio:1;border-radius:50%;object-fit:cover}
+.playing #record{animation-play-state:running}
+@keyframes spin{to{transform:rotate(1turn)}}
+h2{font-size:1.6rem;font-weight:800;overflow-wrap:anywhere}
+#mood,small{color:var(--dim)}
+ol{list-style:none}
+li{display:flex;align-items:center;gap:4px;border-radius:14px}
+li:hover,li.active{background:var(--panel)}
+li.active b{color:var(--hot)}
+.song{flex:1;min-width:0;display:flex;align-items:center;gap:14px;background:none;text-align:left;border-radius:14px;padding:8px}
+.song img{width:48px;height:48px;border-radius:8px}
+.song span{flex:1;min-width:0;overflow-wrap:anywhere}
+.song b,.song small{display:block}
+.like{background:none;font-size:1.3rem}
+.like[aria-pressed=true],button[aria-pressed=true]:not(.like){color:var(--hot)}
+footer{position:sticky;bottom:0;background:#0e1229;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.seek,.controls{display:flex;align-items:center;justify-content:center;gap:12px;max-width:1000px;margin:0 auto}
+.controls{margin-top:8px;flex-wrap:wrap}
+.seek input{flex:1}
+input[type=range]{accent-color:var(--hot);cursor:pointer}
+#play{background:var(--hot);color:var(--bg);width:52px;height:52px;padding:0;font-size:1.3rem}
+#volume{width:100px}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+@media(max-width:720px){main{grid-template-columns:1fr;gap:20px}.deck{position:static}#record{width:190px}}
+@media(prefers-reduced-motion:reduce){#record{animation:none}}
